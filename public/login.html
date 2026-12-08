@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Hospital Login</title>
-  <link rel="icon" type="image/png" href="https://cdn.glitch.global/01553f62-8367-440c-813a-d4595efc2989/image%20(1).png?v=1748105583418"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
   <link rel="stylesheet" href="hosp.css" />
   <style>
     body {
@@ -63,61 +63,33 @@
       color: gray;
       margin-top: 10px;
     }
-  .hidden {
+
+    .hidden {
       display: none;
     }
-        .back-link {
-      text-align: center;
-      margin-top: 40px;
+
+    .back-link {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
     }
 
     .back-link a {
       color: #2b6777;
       text-decoration: none;
       font-weight: bold;
+      background-color: #e0f7fa;
+      padding: 8px 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
 
     .back-link a:hover {
       text-decoration: underline;
+      background-color: #b2ebf2;
     }
-    
-    
-    
-    
-    
-    
-    
-  .back-link {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 1000; /* keeps it above other elements */
-}
-
-.back-link a {
-  color: #2b6777;
-  text-decoration: none;
-  font-weight: bold;
-  background-color: #e0f7fa;
-  padding: 8px 12px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.back-link a:hover {
-  text-decoration: underline;
-  background-color: #b2ebf2;
-}
-     
   </style>
-  
-  
-  
-  
-  
-  
-  
-  
 </head>
 
 <body>
@@ -204,29 +176,29 @@
       })
       .then(res => res.json())
       .then(data => {
-      if (data.message === "Login successful") {
-  alert("Login successful!");
-  document.getElementById("hospitalForm").classList.add("hidden");
-  document.getElementById("additionalOptions").classList.remove("hidden");
-        document.getElementById("addDoctorBtn").click();
-}
- else {
+        if (data.message === "Login successful") {
+          alert("Login successful!");
+          document.getElementById("hospitalForm").classList.add("hidden");
+          document.getElementById("additionalOptions").classList.remove("hidden");
+          document.getElementById("addDoctorBtn").click();
+        } else {
           alert("Login failed: " + data.message);
         }
       });
     });
   </script>
-      <div class="back-link">
-      <a href="index.html">⬅ Back to Home</a>
-    </div>
-<!-- ✅ Flatpickr CSS (in <head> or body) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
-<!-- ✅ Flatpickr JS: must be BEFORE go.js -->
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
+  <div class="back-link">
+    <a href="index.html">⬅ Back to Home</a>
+  </div>
 
-<!-- ✅ Your custom logic that uses flatpickr -->
-<script src="go.js"></script>
+  <!-- Flatpickr CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
+  <!-- Flatpickr JS: must be BEFORE go.js -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
+
+  <!-- Custom logic that uses flatpickr -->
+  <script src="go.js"></script>
 </body>
 </html>
