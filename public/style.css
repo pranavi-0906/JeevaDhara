@@ -9,7 +9,7 @@ body {
 header {
   background-color: #007B8F;
   color: white;
-  padding: 1em;
+  padding: 14px 0 16px 0;
   text-align: center;
 }
 
@@ -18,12 +18,24 @@ header h1 {
   font-size: 2em;
 }
 
+.nav-logo {
+  width: 340px;
+  max-width: 88%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px auto;
+  background: transparent;
+  border-radius: 16px;
+}
+
 nav {
   margin-top: 0.5em;
 }
 
 nav a {
-  margin: 0 10px;
+  font-size: 17px;
+  margin: 0 18px;
   color: white;
   text-decoration: none;
   font-weight: 600;
@@ -59,7 +71,7 @@ nav a {
   background-color: #f9f9f9;
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  padding: 1em;
+  padding: 1.2em;
   width: 260px;
   transition: transform 0.2s;
   cursor: pointer;
@@ -74,6 +86,19 @@ nav a {
   margin-top: 1em;
   width: 100%;
   border-radius: 5px;
+}
+
+/* Clean spacing without stretched word gaps */
+#main-services p {
+  text-align: center;
+  line-height: 1.5;
+  color: #555;
+  margin: 8px 0 0 0;
+}
+
+.hospital-card p {
+  text-align: left;
+  line-height: 1.5;
 }
 
 .top-hospitals-container {
@@ -93,51 +118,42 @@ nav a {
   background-color: #f0f0f0;
   font-weight: bold;
 }
-header {
-  padding: 0 0 14px 0;
+
+/* Floating Sanjeevani Launcher Button */
+.chatbot-trigger-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 22px;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2b6777;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 9999;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-header {
-  background-color: #007B8F;
-  padding: 14px 0 16px 0;
-  text-align: center;
+.chatbot-trigger-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
 }
 
-.nav-logo {
-  width: 360px;
-  max-width: 90%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 12px;
+.chatbot-trigger-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  margin: 0 auto 14px auto;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
-
-nav a {
-  font-size: 17px;
-  margin: 0 18px;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .chatbot-modal {
   display: none;
   position: fixed;
-  bottom: 90px;
-  right: 20px;
+  bottom: 110px;
+  right: 22px;
   z-index: 9999;
   font-family: 'Inter', sans-serif;
 }
@@ -175,6 +191,7 @@ nav a {
   height: 36px;
   border-radius: 50%;
   border: 2px solid white;
+  object-fit: cover;
 }
 
 .online {
@@ -194,6 +211,7 @@ nav a {
 .close-btn:hover {
   transform: scale(1.2);
 }
+
 .timestamp {
   font-size: 0.7rem;
   color: #777777;
@@ -225,7 +243,7 @@ nav a {
 
 .bot {
   display: flex;
-  align-items: flex-start;           /* Top-align all items */
+  align-items: flex-start;
   background: #e3ebf5;
   align-self: flex-start;
   border-radius: 14px;
@@ -240,8 +258,9 @@ nav a {
   height: 36px;
   border-radius: 50%;
   flex-shrink: 0;
-  margin-top: 2px;   /* ⬅️ Slight nudge down */
+  margin-top: 2px;
 }
+
 .bot-msg-container {
   display: flex;
   align-items: flex-start;
@@ -251,20 +270,23 @@ nav a {
 
 .bot-msg-wrapper {
   display: flex;
-  align-items: flex-end; /* ⬅️ Align items to the bottom */
+  align-items: flex-end;
   gap: 10px;
   margin: 10px 0;
 }
+
 .bot-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
   flex-shrink: 0;
+  object-fit: cover;
 }
+
 .avatar-and-bubble {
   display: flex;
   flex-direction: row;
-  align-items: flex-end;  /* ⬅️ Ensures icon aligns with bottom of bubble */
+  align-items: flex-end;
   gap: 10px;
 }
 
@@ -276,7 +298,6 @@ nav a {
 
 .bot-bubble {
   background: #e3ebf5;
-  border-radius: 16px;
   padding: 10px 14px;
   max-width: 80%;
   font-size: 14px;
@@ -291,8 +312,6 @@ nav a {
   margin-left: 6px;
 }
 
-
-
 .bot-bubble .timestamp {
   font-size: 0.7rem;
   color: #777777;
@@ -304,9 +323,6 @@ nav a {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
-
-
-
 .bot-text {
   display: flex;
   flex-direction: column;
@@ -316,7 +332,6 @@ nav a {
   white-space: pre-wrap;
 }
 
-
 .bot img.bot-message-icon {
   width: 34px;
   height: 34px;
@@ -325,11 +340,10 @@ nav a {
   margin-top: 4px;
 }
 
-
 .user {
   background: #d1f7d6;
   align-self: flex-end;
-  padding: 6px 12px;     /* Reduced top/bottom padding */
+  padding: 6px 12px;
   border-radius: 14px;
   max-width: 85%;
   margin: 4px 0;
@@ -339,7 +353,6 @@ nav a {
   display: inline-block;
 }
 
-
 .user .timestamp {
   display: block;
   text-align: right;
@@ -347,6 +360,7 @@ nav a {
   margin-top: 4px;
   color: #777777;
 }
+
 .user-msg-wrapper {
   display: flex;
   justify-content: flex-end;
@@ -361,7 +375,6 @@ nav a {
 
 .user-bubble {
   background: #d1f7d6;
-  border-radius: 16px;
   padding: 10px 14px;
   max-width: 80%;
   font-size: 14px;
@@ -376,7 +389,6 @@ nav a {
   margin-top: 4px;
   margin-right: 6px;
 }
-
 
 .chat-input {
   display: flex;
@@ -431,32 +443,6 @@ nav a {
   to { opacity: 1; transform: translateY(0); }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.typing-indicator {
-  display: flex;
-  gap: 6px;
-  padding: 10px 14px;
-  align-items: center;
-}
-
 .typing-indicator span {
   width: 6px;
   height: 6px;
@@ -487,22 +473,11 @@ nav a {
   }
 }
 
-
-
-
-.service-card P{
-  text-align:justify;
-}
-
-
-
-
-
-.click p{
+.click p {
   justify-content: center;
-      align-items: center;
-      text-align: center;
-      font-family: Arial, sans-serif;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
 }
 
 /* Smooth transition for hiding/showing */

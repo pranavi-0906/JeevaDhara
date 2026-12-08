@@ -42,48 +42,45 @@
     </div>
   </section>
 
-<!-- Chatbot Trigger -->
-<button onclick="toggleChatbot()" style="position:fixed;bottom:40px;right:20px;border:none;background:#00b7ff;padding:10px;border-radius:50%;z-index:9999;cursor:pointer;">
-  <img src="/chat-bot.png" alt="Chat" style="width:58px;height:58px;">
-</button>
+  <!-- Chatbot Trigger -->
+  <button onclick="toggleChatbot()" class="chatbot-trigger-btn" title="Chat with Sanjeevani">
+    <img src="https://thumbs.dreamstime.com/b/d-doctor-icon-white-background-ai-generated-image-content-title-354627067.jpg" alt="Sanjeevani AI">
+  </button>
 
-<!-- Chatbot Modal -->
-<div class="chatbot-modal" id="chatbot-modal">
-  <div class="chatbot-box">
-    <div class="chatbot-header">
-  <div class="bot-title">
-    <img src="https://thumbs.dreamstime.com/b/d-doctor-icon-white-background-ai-generated-image-content-title-354627067.jpg" alt="Bot" class="bot-logo" />
-    <div>
-      <strong>Sanjeevani</strong><br>
-      <span class="online">Online</span>
+  <!-- Chatbot Modal -->
+  <div class="chatbot-modal" id="chatbot-modal">
+    <div class="chatbot-box">
+      <div class="chatbot-header">
+        <div class="bot-title">
+          <img src="https://thumbs.dreamstime.com/b/d-doctor-icon-white-background-ai-generated-image-content-title-354627067.jpg" alt="Bot" class="bot-logo" />
+          <div>
+            <strong>Sanjeevani</strong><br>
+            <span class="online">Online</span>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeChatbot()">✖</button>
+      </div>
+
+      <div id="chat-window" class="chat-window">
+        <div class="bot-msg-wrapper">
+          <img src="https://thumbs.dreamstime.com/b/d-doctor-icon-white-background-ai-generated-image-content-title-354627067.jpg" class="bot-avatar" alt="Bot Avatar">
+          <div class="bot-msg-content">
+            <div class="bot-bubble">
+              Welcome to Sanjeevani! I'm your assistant 👩‍⚕️<br>Type your question.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your message..." />
+        <button onclick="sendMessage()">➤</button>
+      </div>
     </div>
   </div>
-  <button class="close-btn" onclick="closeChatbot()">✖</button>
-</div>
-
-    <div id="chat-window" class="chat-window">
-<div class="bot-msg-wrapper">
-  <img src="https://thumbs.dreamstime.com/b/d-doctor-icon-white-background-ai-generated-image-content-title-354627067.jpg" class="bot-avatar" alt="Bot Avatar">
-  <div class="bot-msg-content">
-    <div class="bot-bubble">
-      Welcome to Sanjeevani! I'm your assistant 👩‍⚕️<br>Type your question.
-    </div>
-  </div>
-</div>
-
-
-    </div>
-    <div class="chat-input">
-      <input type="text" id="user-input" placeholder="Type your message..." />
-      <button onclick="sendMessage()">➤</button>
-    </div>
-  </div>
-</div>
-
 
   <section class="services" id="top-hospitals">
     <div class="top-hospitals-container">
-      <!-- Repeat: hospital-card class added to all cards -->
       <div class="service-card hospital-card" onclick="window.location.href='apolo.html'">
         <h3>Apollo Hospitals</h3>
         <img src="https://www.apollohospitals.com/sites/default/files/2025-02/Apollo-Hospitals-Hyderabad%2C%20Jubilee%20Hills.jpg" width="50" height="300" alt="Apollo" />
@@ -102,12 +99,12 @@
       <div class="service-card hospital-card" onclick="window.location.href='kiims.html'">
         <h3>KIMS Hospital</h3>
         <img src="/kims.jpg" width="50" height="300" alt="KIMS" />
-        <p> KIMS Hospital is known for its world-class infrastructure and clinical excellence. Offering specialized care in cardiology, oncology, and organ transplants, it’s a trusted name in multi-specialty healthcare...</p>
+        <p>KIMS Hospital is known for its world-class infrastructure and clinical excellence. Offering specialized care in cardiology, oncology, and organ transplants, it’s a trusted name in multi-specialty healthcare...</p>
       </div>
       <div class="service-card hospital-card" onclick="window.location.href='aig.html'">
         <h3>AIG Hospitals</h3>
         <img src="https://fgglass.com/upload/Image/Project/Banner/Cover.jpg" width="50" height="300" alt="AIG" />
-        <p> AIG Hospitals is Asia’s largest private gastroenterology center. It excels in treating digestive diseases, liver care, and GI oncology, using the latest technology and minimally invasive procedures for optimal results...</p>
+        <p>AIG Hospitals is Asia’s largest private gastroenterology center. It excels in treating digestive diseases, liver care, and GI oncology, using the latest technology and minimally invasive procedures for optimal results...</p>
       </div>
       <div class="service-card hospital-card" onclick="window.location.href='continental.html'">
         <h3>Continental Hospitals</h3>
@@ -137,46 +134,41 @@
       </div>
     </div>
 
-    <!-- Optional: No results message -->
     <p id="noResults" style="text-align: center; display: none; color: grey;">No matching hospitals found.</p>
   </section>
 
-<script>
-  function filterHospitals() {
-    const input = document.getElementById("searchInput").value.toLowerCase();
-    const cards = document.querySelectorAll(".hospital-card");
-    const services = document.getElementById("main-services");
-    let visibleCount = 0;
+  <script>
+    function filterHospitals() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".hospital-card");
+      const services = document.getElementById("main-services");
+      let visibleCount = 0;
 
-    // Toggle service section visibility with smooth fade
-    if (input.trim().length > 0) {
-      services.classList.add("hidden");
-    } else {
-      services.classList.remove("hidden");
+      if (input.trim().length > 0) {
+        services.classList.add("hidden");
+      } else {
+        services.classList.remove("hidden");
+      }
+
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        const match = name.includes(input);
+        card.style.display = match ? "block" : "none";
+        if (match) visibleCount++;
+      });
+
+      document.getElementById("noResults").style.display = visibleCount === 0 ? "block" : "none";
     }
 
-    // Filter hospital cards
-    cards.forEach(card => {
-      const name = card.querySelector("h3").textContent.toLowerCase();
-      const match = name.includes(input);
-      card.style.display = match ? "block" : "none";
-      if (match) visibleCount++;
-    });
-
-    document.getElementById("noResults").style.display = visibleCount === 0 ? "block" : "none";
-  }
-  function toggleChatbot() {
-  const modal = document.getElementById('chatbot-modal');
-  if (modal.style.display === 'block') {
-    modal.style.display = 'none';
-  } else {
-    modal.style.display = 'block';
-  }
-}
-
-</script>
-
-
+    function toggleChatbot() {
+      const modal = document.getElementById('chatbot-modal');
+      if (modal.style.display === 'block') {
+        modal.style.display = 'none';
+      } else {
+        modal.style.display = 'block';
+      }
+    }
+  </script>
 
   <script src="script.js"></script>
 </body>
