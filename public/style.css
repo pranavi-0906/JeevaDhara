@@ -93,7 +93,15 @@ nav a {
   background-color: #f0f0f0;
   font-weight: bold;
 }
-
+.nav-logo {
+  width: 720px;
+  max-width: 95%;
+  height: 250px;
+  object-fit: fill;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 10px auto;
+}
 
 
 
