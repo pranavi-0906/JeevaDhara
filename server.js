@@ -145,111 +145,98 @@ app.post("/updateHospitalInfo", async (req, res) => {
   }
 });
 
-// -------------------- TEMP SEED ROUTES --------------------
-
-// ✅ SEED ALL HOSPITALS (beds + doctors + passwords)
+// -------------------- SEED ALL 36 HOSPITALS & BRANCHES --------------------
 app.get("/seedAllHospitals", async (req, res) => {
-  try {
-    const exists = await Hospital.findOne({ name: "Apollo Hospitals, Malakpet" });
-    if (exists) return res.send("✅ Hospitals already seeded.");
+  const defaultDoctors = [
+    { doctor: "Dr. A Sharma", start: "10:00 AM", end: "2:00 PM" },
+    { doctor: "Dr. B Reddy", start: "9:00 AM", end: "1:00 PM" },
+    { doctor: "Dr. C Rao", start: "12:00 PM", end: "4:00 PM" },
+    { doctor: "Dr. D Kumar", start: "11:00 AM", end: "3:00 PM" }
+  ];
 
-    await Hospital.insertMany([
-      {
-        name: "Apollo Hospitals, Malakpet",
-        password: "apollo123",
-        beds: 32,
-        doctors: [
-          { doctor: "Dr. A Sharma", start: "10:00 AM", end: "2:00 PM" },
-          { doctor: "Dr. B Reddy", start: "9:00 AM", end: "1:00 PM" },
-          { doctor: "Dr. C Rao", start: "12:00 PM", end: "4:00 PM" },
-          { doctor: "Dr. D Kumar", start: "11:00 AM", end: "3:00 PM" }
-        ]
-      },
-      {
-        name: "Apollo Hospital, Somajiguda",
-        password: "somajiguda123",
-        beds: 24,
-        doctors: [
-          { doctor: "Dr. A Sharma", start: "9:00 AM", end: "12:00 PM" },
-          { doctor: "Dr. B Reddy", start: "10:00 AM", end: "2:00 PM" },
-          { doctor: "Dr. C Rao", start: "1:00 PM", end: "4:00 PM" },
-          { doctor: "Dr. D Kumar", start: "11:30 AM", end: "2:30 PM" }
-        ]
-      },
-      {
-        name: "Apollo Hospitals, Secunderabad",
-        password: "sec123",
-        beds: 18,
-        doctors: [
-          { doctor: "Dr. A Sharma", start: "8:00 AM", end: "11:00 AM" },
-          { doctor: "Dr. B Reddy", start: "1:00 PM", end: "4:00 PM" },
-          { doctor: "Dr. C Rao", start: "2:00 PM", end: "5:00 PM" },
-          { doctor: "Dr. D Kumar", start: "3:00 PM", end: "6:00 PM" }
-        ]
-      },
-      {
-        name: "Apollo Hospitals, Hitec City",
-        password: "hitech123",
-        beds: 40,
-        doctors: [
-          { doctor: "Dr. A Sharma", start: "10:00 AM", end: "1:00 PM" },
-          { doctor: "Dr. B Reddy", start: "9:00 AM", end: "11:00 AM" },
-          { doctor: "Dr. C Rao", start: "12:00 PM", end: "3:00 PM" },
-          { doctor: "Dr. D Kumar", start: "4:00 PM", end: "7:00 PM" }
-        ]
+  const allHospitals = [
+    { name: "Apollo Hospitals, Malakpet", password: "apollo123", beds: 32, doctors: defaultDoctors },
+    { name: "Apollo Hospital, Somajiguda", password: "somajiguda123", beds: 24, doctors: defaultDoctors },
+    { name: "Apollo Hospitals, Hitec City", password: "hitech123", beds: 40, doctors: defaultDoctors },
+    { name: "Apollo Hospitals, Secunderabad", password: "sec123", beds: 18, doctors: defaultDoctors },
+
+    { name: "Yashoda Hospitals, Malakpet", password: "yashoda123", beds: 28, doctors: defaultDoctors },
+    { name: "Yashoda Hospitals, Somajiguda", password: "yashoda123", beds: 35, doctors: defaultDoctors },
+    { name: "Yashoda Hospitals, Hitec City", password: "yashoda123", beds: 42, doctors: defaultDoctors },
+    { name: "Yashoda Hospitals, Secunderabad", password: "yashoda123", beds: 30, doctors: defaultDoctors },
+
+    { name: "Care Hospitals, Malakpet", password: "care123", beds: 22, doctors: defaultDoctors },
+    { name: "Care Hospitals, Somajiguda", password: "care123", beds: 26, doctors: defaultDoctors },
+    { name: "Care Hospitals, Hitec City", password: "care123", beds: 34, doctors: defaultDoctors },
+    { name: "Care Hospitals, Secunderabad", password: "care123", beds: 20, doctors: defaultDoctors },
+
+    { name: "KIMS Hospitals, Malakpet", password: "kims123", beds: 25, doctors: defaultDoctors },
+    { name: "KIMS Hospitals, Somajiguda", password: "kims123", beds: 30, doctors: defaultDoctors },
+    { name: "KIMS Hospitals, Hitec City", password: "kims123", beds: 38, doctors: defaultDoctors },
+    { name: "KIMS Hospitals, Secunderabad", password: "kims123", beds: 45, doctors: defaultDoctors },
+
+    { name: "AIG Hospitals, Malakpet", password: "aig123", beds: 20, doctors: defaultDoctors },
+    { name: "AIG Hospitals, Somajiguda", password: "aig123", beds: 24, doctors: defaultDoctors },
+    { name: "AIG Hospitals, Hitec City", password: "aig123", beds: 50, doctors: defaultDoctors },
+    { name: "AIG Hospitals, Secunderabad", password: "aig123", beds: 22, doctors: defaultDoctors },
+
+    { name: "Continental Hospitals, Malakpet", password: "continental123", beds: 18, doctors: defaultDoctors },
+    { name: "Continental Hospitals, Somajiguda", password: "continental123", beds: 22, doctors: defaultDoctors },
+    { name: "Continental Hospitals, Hitec City", password: "continental123", beds: 36, doctors: defaultDoctors },
+    { name: "Continental Hospitals, Secunderabad", password: "continental123", beds: 20, doctors: defaultDoctors },
+
+    { name: "Sunshine Hospitals, Malakpet", password: "sunshine123", beds: 21, doctors: defaultDoctors },
+    { name: "Sunshine Hospitals, Somajiguda", password: "sunshine123", beds: 25, doctors: defaultDoctors },
+    { name: "Sunshine Hospitals, Hitec City", password: "sunshine123", beds: 32, doctors: defaultDoctors },
+    { name: "Sunshine Hospitals, Secunderabad", password: "sunshine123", beds: 28, doctors: defaultDoctors },
+
+    { name: "Citizenship Hospitals, Malakpet", password: "citizenship123", beds: 19, doctors: defaultDoctors },
+    { name: "Citizenship Hospitals, Somajiguda", password: "citizenship123", beds: 23, doctors: defaultDoctors },
+    { name: "Citizenship Hospitals, Hitec City", password: "admin123", beds: 30, doctors: defaultDoctors },
+    { name: "Citizenship Hospitals, Secunderabad", password: "citizenship123", beds: 21, doctors: defaultDoctors },
+
+    { name: "Rainbow Hospitals, Malakpet", password: "admin123", beds: 20, doctors: defaultDoctors },
+    { name: "Rainbow Hospitals, Somajiguda", password: "admin123", beds: 24, doctors: defaultDoctors },
+    { name: "Rainbow Hospitals, Hitec City", password: "rainbow123", beds: 28, doctors: defaultDoctors },
+    { name: "Rainbow Hospitals, Secunderabad", password: "admin123", beds: 22, doctors: defaultDoctors }
+  ];
+
+  try {
+    let addedCount = 0;
+    for (const hosp of allHospitals) {
+      const exists = await Hospital.findOne({ name: hosp.name });
+      if (!exists) {
+        await Hospital.create(hosp);
+        addedCount++;
       }
-    ]);
-    res.send("✅ All hospitals inserted successfully.");
+    }
+    res.send(`✅ Seed complete! Added ${addedCount} missing hospital branches (all 36 branches are now ready).`);
   } catch (err) {
     console.error(err);
-    res.status(500).send("❌ Failed to insert hospitals.");
+    res.status(500).send("❌ Failed to seed hospitals.");
   }
 });
 
-// Individual ones (can remove later)
-app.get("/add-temp-hospital", async (req, res) => {
-  try {
-    const exists = await Hospital.findOne({ name: "Apollo Hospitals, Malakpet" });
-    if (exists) return res.send("✅ Already exists.");
-    const newHosp = new Hospital({
-      name: "Apollo Hospitals, Malakpet",
-      password: "apollo123",
-      beds: 0,
-      doctors: []
-    });
-    await newHosp.save();
-    res.send("✅ Apollo Hospitals, Malakpet added.");
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("❌ Failed to add hospital.");
-  }
+// -------------------- STATIC ROUTES --------------------
+
+// Home page
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/public/index.html");
 });
 
-app.get("/add-temp-hospital-somajiguda", async (req, res) => {
-  try {
-    const existing = await Hospital.findOne({ name: "Apollo Hospital, Somajiguda" });
-    if (existing) return res.send("Apollo Hospital, Somajiguda already exists.");
-    const hospital = new Hospital({
-      name: "Apollo Hospital, Somajiguda",
-      password: "somajiguda123",
-      beds: 0,
-      doctors: []
-    });
-    await hospital.save();
-    res.send("✅ Apollo Hospital, Somajiguda added.");
-  } catch (err) {
-    console.error(err);
-    res.send("❌ Failed to add Apollo Hospital, Somajiguda");
-  }
+// Dynamic route to serve hospital pages
+app.get("/hospital/:name", (req, res) => {
+  const hospitalName = req.params.name;
+  const filePath = path.join(
+    __dirname,
+    "public",
+    `${hospitalName.toLowerCase()}.html`
+  );
+  res.sendFile(filePath);
 });
 
-app.get("/add-temp-hospital-Citizenship6", async (req, res) => {
-  try {
-    const existing = await Hospital.findOne({ name: "Citizenship Hospitals, Hitec City" });
-    if (existing) return res.send("Apollo Hospital, hitech already exists.");
-    const hospital = new Hospital({
-      name: "Citizenship Hospitals, Hitec City",
-      password: "admin123",
-      beds: 0,
-      doctors: []
-    });
+// -------------------- START SERVER --------------------
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`✅ Server running on port ${PORT}`);
+});
